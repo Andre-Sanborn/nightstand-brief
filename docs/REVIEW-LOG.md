@@ -1,8 +1,21 @@
 # Review log
 
-Last reviewed commit: acc62dc
+Last reviewed commit: 0179bef
 
 Newest entry first.
+
+## 2026-11-30, project check, commit 0179bef
+
+Reviewer: strategy-adversary. Nothing still depends on the retired GitHub file
+tool, and the change creates no contradiction.
+
+- With no usable clone the run had no way to write the brief. Fixed: the
+  caller makes the clone, and a failed pull is answered with a fresh clone.
+- The read-back step did not say how. Fixed: it names the git commands.
+- The note sat in the wrong section of IMPLEMENTATION.md. Moved.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-11-26, project check, commit e61ff6d
 

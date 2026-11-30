@@ -25,8 +25,10 @@ report in a few lines.
    `meta.date`.
 2. Update the clone of the private repository with `git pull --ff-only origin
    main`. The run's caller says where that clone is. Read the previous
-   `brief.json` from it, if there is one. If there is no clone or the pull
-   fails, say in the report that the previous brief could not be read.
+   `brief.json` from it, if there is one. The caller makes the clone before
+   the run starts. If the pull fails, clone the repository again into a fresh
+   directory from the clone's own `origin` address and use that. If that fails
+   too, say in the report that the previous brief could not be read.
    Use it only to avoid repeating a news story and to keep a recurring story's
    `id` the same. Where a step says "since the previous brief" and there is
    none, use the last 48 hours.
@@ -139,7 +141,8 @@ report in a few lines.
    pull and push again. If the push fails for another reason, try up to four
    times with a pause between tries, then stop and report the exact error.
    The brief is written no other way.
-9. Read the file back from the repository and confirm its `meta.date`.
+9. Read the file back with `git fetch origin main` and
+   `git show FETCH_HEAD:brief.json`, and confirm its `meta.date`.
 
 ## When something fails
 

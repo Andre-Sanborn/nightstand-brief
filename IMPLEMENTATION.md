@@ -293,6 +293,10 @@ search, unless mail shows it was resolved. It is spoken only in its first 48
 hours, because answering an alert on the provider's
 page usually sends no mail, and the room should not hear it all week.
 
+The session's built-in GitHub file tool was retired on 2026-11-30. The daily
+task now writes the brief with git only, and reports the error when a push
+keeps failing.
+
 The first run on the iPad, on 2026-11-25, loaded the real brief from the
 private repository. Read aloud was silent. The night log showed the first line
 cancelled and the second with no end event. Measured on the device: an
@@ -398,10 +402,6 @@ brief and log views the sticky bar carries the top safe-area padding itself, so
 its buttons stay below the status bar. A browser check at four iPad sizes
 assumes 24 px top and 20 px bottom safe areas and asserts every button stays
 inside them. Untested on the iPad.
-
-The session's built-in GitHub file tool was retired on 2026-11-30. The daily
-task now writes the brief with git only, and reports the error when a push
-keeps failing.
 
 Votes do not reach the task yet, so news picks use only the interests in
 MISSION.md.
