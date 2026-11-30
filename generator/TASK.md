@@ -26,8 +26,7 @@ report in a few lines.
 2. Update the clone of the private repository with `git pull --ff-only origin
    main`. The run's caller says where that clone is. Read the previous
    `brief.json` from it, if there is one. If there is no clone or the pull
-   fails, read the previous brief with the GitHub file tool, and if that fails
-   too, say in the report that the previous brief could not be read.
+   fails, say in the report that the previous brief could not be read.
    Use it only to avoid repeating a news story and to keep a recurring story's
    `id` the same. Where a step says "since the previous brief" and there is
    none, use the last 48 hours.
@@ -137,10 +136,9 @@ report in a few lines.
    "Brief for YYYY-MM-DD". Write it with git from a clone of that repository:
    commit under the identity the environment configures and
    `git push origin main`. If the push is rejected because the clone is behind,
-   pull and push again. Use the GitHub file-update tool only if there is no
-   clone, or the push is refused for permission or sign-in; that tool writes
-   the commit under the owner's own name and email. Say in the report which
-   way the file was written.
+   pull and push again. If the push fails for another reason, try up to four
+   times with a pause between tries, then stop and report the exact error.
+   The brief is written no other way.
 9. Read the file back from the repository and confirm its `meta.date`.
 
 ## When something fails

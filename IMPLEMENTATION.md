@@ -399,6 +399,10 @@ its buttons stay below the status bar. A browser check at four iPad sizes
 assumes 24 px top and 20 px bottom safe areas and asserts every button stays
 inside them. Untested on the iPad.
 
+The session's built-in GitHub file tool was retired on 2026-11-30. The daily
+task now writes the brief with git only, and reports the error when a push
+keeps failing.
+
 Votes do not reach the task yet, so news picks use only the interests in
 MISSION.md.
 
