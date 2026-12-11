@@ -1,8 +1,21 @@
 # Review log
 
-Last reviewed commit: a6369a8
+Last reviewed commit: 90b22a2
 
 Newest entry first.
+
+## 2026-12-11, project check, commit eb54d44
+
+Reviewer: strategy-adversary. The narration's minimum length is gone
+everywhere, and nothing contradicts the validator.
+
+- A run could treat an empty part, such as "nothing on your calendar", as
+  filler and drop it. Fixed: every part is still said, even when empty.
+- "About six to eight rows" could push a run to pad the row count. Fixed: one
+  row for each part.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-11-30, project check, commit 0179bef
 
