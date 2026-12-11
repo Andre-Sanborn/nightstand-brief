@@ -136,7 +136,8 @@ sentence breaks there.
 
 Write the narration as follows.
 
-- **Length**: 250 to 350 words in total, across about six to eight rows.
+- **Length**: at most 350 words in total, across about six to eight rows. A
+  quiet day is shorter. Never add a sentence to reach a length.
 - **Order**: a warm greeting that names the day; what needs doing and when; today's
   calendar; the weather; the three news items; a gentle close. One row per part
   is a good shape.
@@ -287,7 +288,7 @@ voice reads them well.
 
 An invented brief for Tuesday, March 3, 2026. Every person, event and story in
 it is made up. Its narration is cut short to keep the example small; a real
-one runs 250 to 350 words.
+one runs up to 350 words.
 
 ```json
 {

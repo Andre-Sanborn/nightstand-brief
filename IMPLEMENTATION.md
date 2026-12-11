@@ -319,6 +319,9 @@ the stale message whether or not it has a narration. The checker warns when
 there is no narration and when it exceeds 450 words. Spoken rows are never
 drawn on screen.
 
+The narration has no minimum length. The run on 2026-12-11 added two
+sentences of advice to reach a 250-word floor, so the floor was removed.
+
 ## Voice choice
 
 The controls hold a Voice select and a "Try it" button. English voices come

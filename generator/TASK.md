@@ -112,7 +112,8 @@ report in a few lines.
    says.
 6. Write the narration as `spoken` rows, last, from the rows already written.
    The contract's `spoken` section is the full rule; in short:
-   - 250 to 350 words, in short paragraphs, one `spoken` row each.
+   - At most 350 words, in short paragraphs, one `spoken` row each. A quiet
+     day is shorter. Never add a sentence to reach a length.
    - In this order: a warm greeting naming the day, what needs doing and
      when, today's calendar, the weather, the three news items, a gentle close.
    - Narrate exactly the three `news` rows and the to-dos already chosen, each
