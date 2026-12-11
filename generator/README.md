@@ -136,8 +136,9 @@ sentence breaks there.
 
 Write the narration as follows.
 
-- **Length**: at most 350 words in total, across about six to eight rows. A
-  quiet day is shorter. Never add a sentence to reach a length.
+- **Length**: at most 350 words in total, one row for each part. A quiet day is
+  shorter. Never add a sentence to reach a length. Every part in the order
+  below is still said, even when it has nothing in it.
 - **Order**: a warm greeting that names the day; what needs doing and when; today's
   calendar; the weather; the three news items; a gentle close. One row per part
   is a good shape.
