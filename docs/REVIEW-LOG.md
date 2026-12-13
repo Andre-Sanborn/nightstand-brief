@@ -1,8 +1,15 @@
 # Review log
 
-Last reviewed commit: 90b22a2
+Last reviewed commit: e16803b
 
 Newest entry first.
+
+## 2026-12-13, project check, commit e16803b
+
+Reviewer: strategy-adversary. Nothing found. No file outside the publish
+workflow's path filter can change the published app or the tests, queued runs
+cannot publish an older commit after a newer one, and a failing test still
+stops the publish. The run for the commit itself succeeded.
 
 ## 2026-12-11, project check, commit eb54d44
 
