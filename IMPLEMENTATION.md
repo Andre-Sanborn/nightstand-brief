@@ -208,7 +208,9 @@ brief generator is not built.
 The owner chose this route on 2026-11-17 because it costs nothing.
 
 - This repository is public. A GitHub Actions workflow runs the tests and
-  publishes `app/` with GitHub Pages on every push to `main`.
+  publishes `app/` with GitHub Pages on a push to `main` that changes the app,
+  the tests or the workflow. Runs queue instead of cancelling each other: two
+  pushes seconds apart had made the deploy step fail.
 - Real briefs live in a separate private repository as `brief.json` at its root.
 - The owner types that repository's name and a read-only token into the app's
   "Brief source" screen. The app stores both in the browser and fetches the file

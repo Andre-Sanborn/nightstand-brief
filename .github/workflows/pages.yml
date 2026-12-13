@@ -3,6 +3,12 @@ name: Publish app
 on:
   push:
     branches: [main]
+    # A push that changes none of these cannot change the published app.
+    paths:
+      - 'app/**'
+      - 'tests/**'
+      - 'package.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -10,9 +16,10 @@ permissions:
   pages: write
   id-token: write
 
+# A second run waits for the first. Cancelling one mid-deploy made the next deploy fail.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
