@@ -48,8 +48,12 @@ report in a few lines.
      Every kept security alert keeps its `email` row for seven days, unless
      later mail shows it was resolved. It is in the headline or a to-do only
      while it is under 48 hours old.
-     A message the reader has moved to the trash is dealt with and leaves the
-     brief, whatever its kind.
+     A message in the trash is dealt with and leaves the brief, except a
+     security alert. Search the trash too for security alerts from the last
+     seven days. A trashed alert keeps its `email` row for its seven days,
+     says it was moved to the trash, and asks whether the reader did that. It
+     is never in the headline or a to-do: someone who broke into the mailbox
+     would delete the alert, and the brief cannot tell who deleted it.
      A kept security alert says what happened and asks whether it was the
      reader; a password reset or account recovery is never presented as
      routine. Skip marketing, receipts, newsletters and automated notices with
