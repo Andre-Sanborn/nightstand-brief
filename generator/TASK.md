@@ -48,6 +48,8 @@ report in a few lines.
      Every kept security alert keeps its `email` row for seven days, unless
      later mail shows it was resolved. It is in the headline or a to-do only
      while it is under 48 hours old.
+     A message the reader has moved to the trash is dealt with and leaves the
+     brief, whatever its kind.
      A kept security alert says what happened and asks whether it was the
      reader; a password reset or account recovery is never presented as
      routine. Skip marketing, receipts, newsletters and automated notices with

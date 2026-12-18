@@ -295,6 +295,10 @@ search, unless mail shows it was resolved. It is spoken only in its first 48
 hours, because answering an alert on the provider's
 page usually sends no mail, and the room should not hear it all week.
 
+A message the reader has moved to the trash counts as dealt with and leaves
+the brief. The run on 2026-12-18 made that call for four alerts, and the
+instructions now say so.
+
 The session's built-in GitHub file tool was retired on 2026-11-30. The daily
 task now writes the brief with git only, and reports the error when a push
 keeps failing.
