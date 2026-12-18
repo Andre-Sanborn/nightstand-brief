@@ -1,8 +1,23 @@
 # Review log
 
-Last reviewed commit: e16803b
+Last reviewed commit: 34d8324
 
 Newest entry first.
+
+## 2026-12-18, project check, commit e94c04e
+
+Reviewer: strategy-adversary.
+
+- Dropping every trashed message would let someone who broke into the mailbox
+  hide a sign-in alert by deleting it. Fixed: a trashed security alert stays on
+  screen for its seven days and says it was deleted. Other trashed mail leaves.
+- The trash rule sat beside the seven-day rule as an unstated second exception.
+  Fixed by the same wording.
+- The step can be carried out. Not checked against the connector: that a
+  search can reach the trash.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-12-13, project check, commit e16803b
 
