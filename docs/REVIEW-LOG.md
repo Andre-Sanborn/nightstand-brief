@@ -1,8 +1,25 @@
 # Review log
 
-Last reviewed commit: 34d8324
+Last reviewed commit: 4ba8697
 
 Newest entry first.
+
+## 2026-12-19, project check, commit ee54e84
+
+Reviewer: strategy-adversary. The validator and the app accept a sixth email
+row, and the contract does not contradict the change.
+
+- The five-row cap did not mention the extra row, and a trashed alert could
+  have counted twice. Fixed in the wording.
+- A deleted alert was never spoken, so a listener who does not look at the
+  screen would not learn of it. Fixed: while a trashed alert is under 48 hours
+  old, the narration says once, with no service named, that an alert was
+  deleted.
+- An alert deleted for good, archived or sent to spam is still not searched.
+  Accepted for now.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-12-18, project check, commit e94c04e
 
