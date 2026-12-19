@@ -45,7 +45,8 @@ report in a few lines.
      messages from a real person that need a reply, messages with a deadline,
      and security alerts that ask for action or say to check whether it was you.
      A security notice that only confirms something the reader did is skipped.
-     Every kept security alert keeps its `email` row for seven days, unless
+     Every kept security alert not in the trash keeps its `email` row for
+     seven days, unless
      later mail shows it was resolved. It is in the headline or a to-do only
      while it is under 48 hours old.
      A message in the trash is dealt with and leaves the brief, except a
@@ -53,12 +54,16 @@ report in a few lines.
      seven days. All trashed alerts share one `email` row, written last and
      not counted in the five. It says how many were moved to the trash, names
      each service and day, and asks whether the reader deleted them. They are
-     never in the headline or a to-do: someone who broke into the mailbox
-     would delete an alert, and the brief cannot tell who deleted it.
+     never in the headline or a to-do. While one of them is under 48 hours
+     old, the narration says once, with no service named, that a security
+     alert was deleted from the reader's email and to check it was them:
+     someone who broke into the mailbox would delete an alert, and the brief
+     cannot tell who deleted it.
      A kept security alert says what happened and asks whether it was the
      reader; a password reset or account recovery is never presented as
      routine. Skip marketing, receipts, newsletters and automated notices with
-     nothing to act on. At most five `email` rows; when there are more, keep
+     nothing to act on. At most five `email` rows, plus the one row for trashed
+     alerts; when there are more, keep
      the two newest security alerts first, then replies owed to a person,
      then the nearest deadlines.
    - **To-dos**: at most four things that need action today or within three
