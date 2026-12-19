@@ -50,10 +50,11 @@ report in a few lines.
      while it is under 48 hours old.
      A message in the trash is dealt with and leaves the brief, except a
      security alert. Search the trash too for security alerts from the last
-     seven days. A trashed alert keeps its `email` row for its seven days,
-     says it was moved to the trash, and asks whether the reader did that. It
-     is never in the headline or a to-do: someone who broke into the mailbox
-     would delete the alert, and the brief cannot tell who deleted it.
+     seven days. All trashed alerts share one `email` row, written last and
+     not counted in the five. It says how many were moved to the trash, names
+     each service and day, and asks whether the reader deleted them. They are
+     never in the headline or a to-do: someone who broke into the mailbox
+     would delete an alert, and the brief cannot tell who deleted it.
      A kept security alert says what happened and asks whether it was the
      reader; a password reset or account recovery is never presented as
      routine. Skip marketing, receipts, newsletters and automated notices with
