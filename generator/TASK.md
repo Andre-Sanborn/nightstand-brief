@@ -62,10 +62,13 @@ report in a few lines.
      A kept security alert says what happened and asks whether it was the
      reader; a password reset or account recovery is never presented as
      routine. Skip marketing, receipts, newsletters and automated notices with
-     nothing to act on. At most five `email` rows, plus the one row for trashed
-     alerts; when there are more, keep
-     the two newest security alerts first, then replies owed to a person,
-     then the nearest deadlines.
+     nothing to act on. At most five `email` rows, plus up to two shared rows
+     for security alerts. When there are more than five, keep the two newest
+     security alerts first, then replies owed to a person, then the nearest
+     deadlines. A kept security alert in the inbox that does not get its own
+     row is never dropped: all such alerts share one row, "Older security
+     alerts", that names each service and day. The other shared row is the
+     one for trashed alerts.
    - **To-dos**: at most four things that need action today or within three
      days, drawn from the calendar and the email above. Most urgent first. The
      `tag` says when: "Today", "Tomorrow", a weekday, or "Overdue". Each is

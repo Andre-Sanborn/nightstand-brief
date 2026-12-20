@@ -301,6 +301,9 @@ was deleted, because someone who broke into the mailbox would delete it and
 the brief cannot tell who did. It is not spoken.
 Trashed alerts share one row outside the five-row limit: the run on 2026-12-19
 found six, and the limit had pushed all of them out.
+Inbox alerts beyond the two newest share a second row, so the limit never
+drops an open alert in favour of a deadline. The run on 2026-12-20 had dropped
+two.
 
 The session's built-in GitHub file tool was retired on 2026-11-30. The daily
 task now writes the brief with git only, and reports the error when a push
