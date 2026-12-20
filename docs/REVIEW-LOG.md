@@ -1,8 +1,26 @@
 # Review log
 
-Last reviewed commit: 4ba8697
+Last reviewed commit: 013076f
 
 Newest entry first.
+
+## 2026-12-20, project check, commit ab66ac7
+
+Reviewer: strategy-adversary, two passes.
+
+- The first pass found five places where two careful agents would write
+  different rows, and judged the alert rules too tangled after three patches.
+  Fixed: the rules are rewritten as a numbered list, apart from the five-row
+  limit on other mail.
+- The contract said the narration adds no fact and allowed one alert phrase,
+  which the deleted-alert sentence broke. Fixed in both files.
+- The second pass confirmed no behaviour was lost. It found the trashed row's
+  position stated two ways and rule 7 worded as permission. Both fixed.
+- No test covers these rules: the validator does not check the row limit.
+  Accepted, since the rules are instructions to an agent, not code.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-12-19, project check, commit ee54e84
 
