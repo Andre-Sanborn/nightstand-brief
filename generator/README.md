@@ -145,7 +145,8 @@ Write the narration as follows.
 - **Facts**: it narrates the three `news` rows and the `todo` rows already in the
   brief, each to-do with its own day, and today's `cal` and `wx` rows. One
   phrase about tomorrow's weather is allowed. It adds no new fact, story, task
-  or event.
+  or event, except one sentence saying a security alert was deleted from the
+  reader's email, when the task's rules call for it.
 - **Fields**: it uses only what is marked as read aloud: titles, times and the
   weather numbers. It never speaks a `detail`, a place or a person from a row.
 - **For the ear**: no symbols, URLs, abbreviations or lists. Say times the way
@@ -155,8 +156,8 @@ Write the narration as follows.
   Speak to the reader as "you". Never imitate a named character or a real
   person. No archaic pastiche: no "thee", "hark" or "once upon a time".
 - **Privacy**: every rule for spoken text applies. It is heard in a room. A
-  security alert is only "a security alert in your email", with no service or
-  account named.
+  security alert is only "a security alert in your email", or one that "was
+  deleted from your email", with no service or account named.
 
 ## The recording
 

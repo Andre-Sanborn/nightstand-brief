@@ -37,38 +37,38 @@ report in a few lines.
      a `day` beginning with the word "Today". If today is empty, write one row
      titled "Nothing scheduled".
    - **Email**: the last two days. Also search the last fourteen days for
-     messages that state a deadline which has not passed, and the last seven
-     days for security alerts. Such a deadline message passes
-     the same filter as any other, and leaves the brief when its deadline
-     passes, later mail shows it was dealt with, or it is over fourteen days
-     old. Keep only
-     messages from a real person that need a reply, messages with a deadline,
-     and security alerts that ask for action or say to check whether it was you.
-     A security notice that only confirms something the reader did is skipped.
-     Every kept security alert not in the trash keeps its `email` row for
-     seven days, unless
-     later mail shows it was resolved. It is in the headline or a to-do only
-     while it is under 48 hours old.
-     A message in the trash is dealt with and leaves the brief, except a
-     security alert. Search the trash too for security alerts from the last
-     seven days. All trashed alerts share one `email` row, written last and
-     not counted in the five. It says how many were moved to the trash, names
-     each service and day, and asks whether the reader deleted them. They are
-     never in the headline or a to-do. While one of them is under 48 hours
-     old, the narration says once, with no service named, that a security
-     alert was deleted from the reader's email and to check it was them:
-     someone who broke into the mailbox would delete an alert, and the brief
-     cannot tell who deleted it.
-     A kept security alert says what happened and asks whether it was the
-     reader; a password reset or account recovery is never presented as
-     routine. Skip marketing, receipts, newsletters and automated notices with
-     nothing to act on. At most five `email` rows, plus up to two shared rows
-     for security alerts. When there are more than five, keep the two newest
-     security alerts first, then replies owed to a person, then the nearest
-     deadlines. A kept security alert in the inbox that does not get its own
-     row is never dropped: all such alerts share one row, "Older security
-     alerts", that names each service and day. The other shared row is the
-     one for trashed alerts.
+     messages that state a deadline which has not passed. Keep only messages
+     from a real person that need a reply and messages with a deadline. Skip
+     marketing, receipts, newsletters and automated notices with nothing to
+     act on. A deadline message leaves the brief when its deadline passes,
+     later mail shows it was dealt with, or it is over fourteen days old. A
+     message in the trash is dealt with and leaves the brief. Write at most
+     five of these rows: replies owed to a person first, then the nearest
+     deadlines.
+   - **Security alerts**, which are `email` rows too and follow their own
+     rules:
+     1. Search the inbox and the trash for security alerts from the last
+        seven days. Keep the ones that ask for action or say to check whether
+        it was the reader. Skip a notice that only confirms something the
+        reader did.
+     2. An inbox alert stays until it is seven days old or later mail shows
+        it was resolved.
+     3. The two newest inbox alerts get a row each. The other inbox alerts
+        share one row, "Older security alerts", that names each service and
+        day.
+     4. Trashed alerts share one row, written last of all `email` rows. It
+        says how many were moved to the trash, names each service and day,
+        and asks whether the reader deleted them. Someone who broke into the
+        mailbox would delete an alert, and the brief cannot tell who did.
+     5. Inbox alert rows come before the other `email` rows. No alert row is
+        counted in the five, and none is ever cut.
+     6. An alert row says what happened and asks whether it was the reader. A
+        password reset or account recovery is never presented as routine.
+     7. An inbox alert under 48 hours old is a to-do, and is in the headline
+        when nothing today is more pressing. No other alert is in either.
+     8. While a trashed alert is under 48 hours old, the narration says once,
+        with the to-dos and with no service named, that a security alert was
+        deleted from the reader's email and to check it was them.
    - **To-dos**: at most four things that need action today or within three
      days, drawn from the calendar and the email above. Most urgent first. The
      `tag` says when: "Today", "Tomorrow", a weekday, or "Overdue". Each is
@@ -135,7 +135,8 @@ report in a few lines.
    - Narrate exactly the three `news` rows and the to-dos already chosen, each
      to-do with its own day, with today's calendar and today's weather. One
      phrase about tomorrow's weather is allowed. Add no new fact: give a
-     to-do a time of day only when its title states one.
+     to-do a time of day only when its title states one. The one addition is
+     the deleted-alert sentence from the security alert rules.
    - Use only the fields the contract marks as read aloud: titles, times, and
      the weather numbers. Never a `detail`, a place, or a person from a row.
    - Write for the ear: no symbols, URLs, abbreviations or lists. Say times
@@ -146,7 +147,8 @@ report in a few lines.
      a real person, and write no archaic pastiche.
    - Every rule for spoken text above still applies. The narration is heard in
      a room, so a security alert is only "a security alert in your email",
-     with no service or account named.
+     or one that "was deleted from your email", with no service or account
+     named.
 7. Check the file with the command in the contract's checker section, run from
    a clone of this repository. Fix every error and every warning you can. A file
    with an error is never written.

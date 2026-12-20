@@ -304,6 +304,9 @@ found six, and the limit had pushed all of them out.
 Inbox alerts beyond the two newest share a second row, so the limit never
 drops an open alert in favour of a deadline. The run on 2026-12-20 had dropped
 two.
+The security-alert rules are a numbered list of their own in the task
+instructions, apart from the five-row limit on other mail. Three patches in
+three days had tangled them.
 
 The session's built-in GitHub file tool was retired on 2026-11-30. The daily
 task now writes the brief with git only, and reports the error when a push
