@@ -308,8 +308,8 @@ The security-alert rules are a numbered list of their own in the task
 instructions, apart from the five-row limit on other mail. Three patches in
 three days had tangled them.
 
-News topics come from the stated interests and the previous brief, never from
-the mail or calendar. The run on 2026-12-23 searched on a topic it had seen in
+News topics come from the stated interests alone, never from the mail or
+calendar. The run on 2026-12-23 searched on a topic it had seen in
 a link in the inbox; no personal detail was sent, and the instructions now
 forbid it.
 
