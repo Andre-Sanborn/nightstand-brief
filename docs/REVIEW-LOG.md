@@ -1,8 +1,23 @@
 # Review log
 
-Last reviewed commit: 013076f
+Last reviewed commit: 3b3481c
 
 Newest entry first.
+
+## 2026-12-23, project check, commit 040bb5b
+
+Reviewer: strategy-adversary. The rule against searching on topics seen in the
+mail is right and blocks no legitimate need.
+
+- Naming the previous brief as a source contradicted an earlier step, and that
+  brief holds mail and calendar rows, so the leak stayed open. Fixed: news
+  topics come from the stated interests alone.
+- Two agents could differ on a story found both in mail and by search. Fixed:
+  a story an interest-led search finds on its own may be used, and the mail
+  never adds a search word.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin moves to it.
 
 ## 2026-12-20, project check, commit ab66ac7
 
