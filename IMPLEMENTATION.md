@@ -308,6 +308,11 @@ The security-alert rules are a numbered list of their own in the task
 instructions, apart from the five-row limit on other mail. Three patches in
 three days had tangled them.
 
+News topics come from the stated interests and the previous brief, never from
+the mail or calendar. The run on 2026-12-23 searched on a topic it had seen in
+a link in the inbox; no personal detail was sent, and the instructions now
+forbid it.
+
 The session's built-in GitHub file tool was retired on 2026-11-30. The daily
 task now writes the brief with git only, and reports the error when a push
 keeps failing.
