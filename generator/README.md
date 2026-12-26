@@ -161,16 +161,42 @@ Write the narration as follows.
 
 ## The recording
 
-A later step of the daily task can turn the narration into an MP3 file. The app then
-plays that file instead of speaking with the iPad's built-in voice.
+`generator/record.mjs` turns the narration into an MP3 file through the
+ElevenLabs text-to-speech service. The app then plays that file instead of
+speaking with the iPad's built-in voice. The daily task runs the script on the
+checked brief, from the root of a clone of this repository:
+
+```bash
+node generator/record.mjs /path/to/brief.json
+```
+
+It needs Node, `curl`, `ffmpeg` and `ffprobe`. The voice and the model are
+constants at the top of the script, and `--voice` and `--model` override them.
+With no voice chosen, it stops with a message.
 
 - The file sits beside `brief.json` at the root of the same private
   repository. It is never written to this repository.
 - Its name uses only letters, digits, dots and hyphens, starts with a letter or
-  digit, ends in `.mp3` (lower case), and has no slash. Put the date and a
-  short unique part in it, such as `brief-2026-03-03-3fa9c1d2.mp3`, so a new
-  recording never has the name of an old one.
-- Write `meta.audio` only in the same commit that adds the file. The app
+  digit, ends in `.mp3` (lower case), and has no slash. The script writes
+  `brief-<date>-<hash>.mp3`, such as `brief-2026-03-03-3fa9c1d2.mp3`. The hash
+  is eight hexadecimal digits worked out from the text, the voice, the model
+  and the audio format, so a changed narration gets a new name.
+- The script sends only the text of the `spoken` rows, one paragraph per row.
+  It refuses empty text and text over 2,500 characters before any request.
+- A recording is kept only when it is a mono MP3, is not silent, and lasts
+  about as long as the text takes to read aloud. A good recording with the same
+  name is reused with no request.
+- On success the script sets `meta.audio`, then removes older files beside the
+  brief that match its own naming pattern exactly. It also removes temporary
+  files left by a run that was killed. It touches no other file.
+- On failure it exits with an error and removes `meta.audio`, whether or not
+  the file it names is there, so an old recording never plays over new words. A
+  brief with no `meta.audio` is left exactly as it was. When the command line
+  is wrong or the brief is not readable JSON, nothing changes.
+- A request is repeated once, and only when the service could not be reached or
+  answered with a 5xx status other than 504 or 524. One that timed out, there
+  or at a gateway, may have been billed, so it is not repeated.
+- Commit `meta.audio` only in the same commit that adds the file. The app
   fetches exactly the file the brief names, so a brief that names a file not
   yet committed falls back to built-in speech.
 - Leave `meta.audio` out when no recording was made. Never point it at an older

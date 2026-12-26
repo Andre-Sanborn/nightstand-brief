@@ -359,7 +359,7 @@ text-to-speech service, which the owner is deciding on.
 ## Recorded voice
 
 The owner chose a paid text-to-speech service on 2026-11-25 for a natural
-voice. A daily step, not yet built, commits an MP3 of the narration beside
+voice. A daily step commits an MP3 of the narration beside
 `brief.json` in the private repository and names it in `meta.audio`. The app
 plays that file in place of built-in speech.
 
@@ -384,26 +384,55 @@ brief on screen, and the engine exists. Otherwise it speaks as before. The
 night log records which path each reading took and why. The ring stops any
 reading, recorded or spoken.
 
-### The recording step, decided before it is built
+### The recording step
+
+`generator/record.mjs` makes the recording with ElevenLabs, which the owner
+chose on 2026-12-25. The pure parts are in `app/core/recording.js`. No voice is
+set yet, so the script stops with a message until one is chosen. The daily run
+does not use it until its pinned commit moves, after a live recording has worked.
 
 - **The key** is saved as a network secret on the `nightstand-brief` cloud
   environment, entered by the owner in a secure form. The proxy adds it to
-  requests to the service's host, as the credential tool describes; untested
-  here. It is never in a repository, a prompt, an environment variable or a
-  log.
-- **The host** is allowed by saving that secret, by the same description;
-  untested here. Requests go through `curl`,
-  because Node's fetch does not use the proxy.
-- **The file** is mono MP3 at 48 kbps or lower, about 0.7 MB a day. Mono also
-  halves the decoded buffer. The private repository's history will need
-  squashing about once a year to stay small. That rewrites history, so it
-  needs the owner's word each time.
-- **Failure** never delays the brief. The step runs after the checker passes,
-  with a time limit. An empty file, or one far from the expected length, is
-  rejected. On any failure the brief is committed without `meta.audio` and the
-  report says so.
-- **The pin** applies as for every generator change: the step takes effect only
-  when the daily run's pinned commit moves, after review.
+  requests to the service's host. It is never in a repository, a prompt, an
+  environment variable or a log. Requests go through `curl`, because Node's
+  fetch does not use the proxy.
+- **Name.** `brief-<date>-<hash>.mp3`. The hash covers the text, voice, model
+  and format, so any change gets a new name, and a rerun with nothing changed
+  reuses the file at no cost.
+- **Order.** The brief is checked with its new `meta.audio`, and ffmpeg and
+  ffprobe are looked for, before the request. A recording that could not be used
+  is never paid for.
+- **Writing.** The brief is written to a temporary file and renamed, so a run
+  killed mid-write leaves the old brief whole. The next run removes leftovers.
+- **Retries.** One, for a failure to connect or a 5xx other than 504 and 524. A
+  timeout, a gateway timeout or a connection lost after sending is not retried,
+  because the request may have been billed.
+- **Request.** curl runs with `--disable`, so a `~/.curlrc` cannot change it.
+  The voice and model hold only letters, digits, `_` and `-`, so neither can
+  change the address.
+- **Length.** Duration is counted from decoded samples, because a truncated
+  MP3's header still claims the full length. The accepted range is 10 to 20
+  characters a second, plus 5 seconds, from ordinary reading speed. At a typical
+  pace it misses a cut of less than about a quarter.
+- **Silence.** Mean volume must be above -50 dB. Digital silence reads -91 dB.
+- **Privacy.** The narration reaches curl on standard input, so it is not in the
+  process list. Messages are fixed text plus an HTTP status. Tool output and
+  exception text are never printed, because JSON errors quote their input.
+- **Failure** never delays the brief. Any failure after the brief is read removes
+  `meta.audio`, so an old recording never plays over new words.
+- **Old recordings** leave the private repository's tree after a success, and
+  only when their names match the pattern exactly. This is an exception to the
+  archive rule: they are generated files, and git history keeps them. At about
+  0.4 MB a day, that history needs squashing now and then. Squashing rewrites
+  history, so it needs the owner's word each time.
+- **Cost.** The narration ran 930 to 1,760 characters a day from 2026-11-26 to
+  2026-12-25, about 28,000 to 53,000 a month. Published rates, read through
+  search only, are one credit a character for the expressive models and half for
+  Flash. The free plan's 10,000 monthly credits do not cover either.
+
+Untested: any live request, the proxy adding the key, and the real reading speed.
+The GitHub runner may lack ffmpeg, and the tests that need it skip there. Run
+`npm test` where ffmpeg is installed before accepting a change to the script.
 
 Untested on the iPad: decoding MP3 on a suspended context, playback in Silent
 mode, and memory for a recording of about two and a half minutes.

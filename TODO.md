@@ -19,7 +19,11 @@
 - [x] Owner: decide on a paid voice service for a natural voice
 - [x] Play the narration from a recorded MP3 named in `meta.audio`, falling back to speech
 - [ ] Owner: create the text-to-speech account, add credit, and enter the key in the secure form
-- [ ] Build the daily step that records the narration and commits the MP3 with `meta.audio`
+- [x] Build the script that records the narration and names it in `meta.audio`
+- [ ] Owner: make an ElevenLabs key and enter it in the secure form
+- [ ] Make sample voices, let the owner choose one, and set the voice and model
+- [ ] Narrow the length check from real recordings
+- [ ] Move the daily run's pinned commit once a live recording has worked
 - [ ] Device check: recorded voice in Silent mode, after a ring, at the soft-wake tap, Stop reading
 - [ ] Device test 1: one-minute alarm on the iPad, soft wake, tone and speech all work
 - [ ] Device test 2: arm overnight, read the night log in the morning
