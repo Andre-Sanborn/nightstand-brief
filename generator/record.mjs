@@ -139,7 +139,7 @@ function request(narration, voice, model, file) {
     '--disable',
     '--silent', '--max-time', String(REQUEST_SECONDS),
     '--request', 'POST', '--header', 'Content-Type: application/json',
-    '--data-binary', '@-', '--output', file, '--write-out', '%{http_code}',
+    '--data-binary', '@-', '--output', file, '--write-out', '%{http_code} %{http_connect}',
     `https://${HOST}/v1/text-to-speech/${voice}?output_format=${OUTPUT_FORMAT}`,
   ], {
     input: JSON.stringify({ text: narration, model_id: model }),
@@ -150,10 +150,14 @@ function request(narration, voice, model, file) {
   if (result.status === CURL_TIMEOUT || result.status === null) {
     throw new Stop('The voice service took too long. The request may have been billed, so it was not repeated.');
   }
+  const [status, proxy] = result.stdout.split(' ');
+  if (/^[45]\d\d$/.test(proxy)) {
+    return { retry: false, message: `The environment's proxy refused the connection with HTTP ${proxy}. Nothing was sent.` };
+  }
   if (CURL_NEVER_SENT.includes(result.status)) {
     return { retry: true, message: 'The voice service could not be reached.' };
   }
-  const code = /^[1-5]\d\d$/.test(result.stdout) ? result.stdout : null;
+  const code = /^[1-5]\d\d$/.test(status) ? status : null;
   if (code && code !== '200') {
     return { retry: code.startsWith('5') && !GATEWAY_TIMEOUTS.includes(code), message: `The voice service answered with HTTP ${code}.` };
   }

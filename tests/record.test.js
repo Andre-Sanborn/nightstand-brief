@@ -197,6 +197,8 @@ const failures = [
   ['a timeout is not retried', [{ status: '000', exit: 28 }], 1, TIMED_OUT],
   ['a timeout partway through a reply is not retried', [{ status: '200', exit: 28, body: 'secret-reply' }], 1, TIMED_OUT],
   ['a failure to connect is retried once', [{ status: '000', exit: 7 }, { status: '000', exit: 6 }], 2, 'The voice service could not be reached.\n'],
+  ['a refusal by the proxy is named and not retried', [{ status: '000 403', exit: 56 }], 1, "The environment's proxy refused the connection with HTTP 403. Nothing was sent.\n"],
+  ['a service error through the proxy keeps its own status', [{ status: '401 200' }], 1, 'The voice service answered with HTTP 401.\n'],
   ['a connection lost after sending is not retried', [{ status: '000', exit: 56 }], 1, 'The connection to the voice service was lost.\n'],
   ['a reply cut short is rejected', [{ status: '200', exit: 18, body: 'secret-reply' }], 1, 'The connection to the voice service was lost.\n'],
 ];
