@@ -1,8 +1,27 @@
 # Review log
 
-Last reviewed commit: 3b3481c
+Last reviewed commit: c56a752
 
 Newest entry first.
+
+## 2026-12-26, project check, commit 0459f93
+
+Reviewer: strategy-adversary. The recording step is sound to keep, and the
+pinned daily run is unaffected. The steps after the key arrives needed planning.
+
+- Default voices stop after 2026-12-31. Confirmed on the service's own page
+  through search. Samples will use only voices that last.
+- Samples in one folder delete each other. Each voice gets its own folder.
+- A host blocked by the proxy read as a lost connection. Fixed, with a test.
+- Two passages in IMPLEMENTATION.md and a duplicate TODO.md item were out of
+  date. Fixed.
+- Retention was unstated. Recorded, and the owner is told.
+- The overnight alarm is still unconfirmed on the iPad and matters more than the
+  voice. Accepted: it is the first thing asked of the owner.
+- The brief still depends on one session. Known, and open in TODO.md.
+
+The commit that applies these findings is not reviewed again. The daily run's
+pin does not move until a live recording has worked.
 
 ## 2026-12-23, project check, commit 040bb5b
 
